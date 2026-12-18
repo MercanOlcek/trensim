@@ -1,0 +1,313 @@
+69666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666Copy-mode keys do NOT need the prefix once you have entered copy mode.
+Commands that kill panes/windows terminate their running programs.ssOQ,
+
+QUICK START
+-----------
+Prefix c                 New window
+Prefix %                 Split into left/right panes
+Prefix "                 Split into top/bottom panes
+Prefix arrow             Move to the pane in that direction
+Prefix z                 Zoom/unzoom the current pane
+Prefix d                 Detach; leave the session running
+Prefix [                 Enter copy mode to scroll/select text
+Prefix ]                 Paste the most recent tmux buffer
+Prefix ?                 Show shortcuts
+
+PREFIX SHORTCUTS: SESSIONS AND CLIENTS
+-------------------------------------
+Prefix d                 Detach the current client
+Prefix s                 Open session tree/chooser
+Prefix $                 Rename the current session
+Prefix (                 Switch to the previous session
+Prefix )                 Switch to the next session
+Prefix L                 Switch to the last session
+Prefix D                 Open client chooser
+Prefix C-z               Suspend the client (resume with fg in the shell)
+
+PREFIX SHORTCUTS: WINDOWS
+------------------------
+Prefix c                 Create a new window
+Prefix 0 through 9       Select the window with that index
+Prefix '                 Prompt for a window index to select
+Prefix n                 Next window
+Prefix p                 Previous window
+Prefix l                 Last selected window
+Prefix M-n               Next window with an alert
+Prefix M-p               Previous window with an alert
+Prefix w                 Open window tree/chooser
+Prefix f                 Find a window
+Prefix ,                 Rename the current window
+Prefix .                 Move the current window to a target
+Prefix &                 Kill the current window (confirmation required)
+Prefix <                 Open the window action menu
+
+PREFIX SHORTCUTS: PANES
+----------------------
+Prefix %                 Split into left/right panes (split-window -h)
+Prefix "                 Split into top/bottom panes (split-window)
+Prefix Up/Down/Left/Right Select pane in that direction
+Prefix o                 Select the next pane
+Prefix ;                 Select the last active pane
+Prefix q                 Display pane numbers; type a number to select one
+Prefix z                 Toggle pane zoom
+Prefix x                 Kill the current pane (confirmation required)
+Prefix !                 Break the current pane out into a separate window
+Prefix {                 Swap current pane with the previous pane
+Prefix }                 Swap current pane with the next pane
+Prefix C-o               Rotate pane positions (rotate-window)
+Prefix M-o               Rotate pane positions in reverse (rotate-window -D)
+Prefix m                 Toggle the marked pane
+Prefix M                 Clear the marked pane
+Prefix >                 Open the pane action menu
+Prefix C-Up              Resize pane upward by 1 cell
+Prefix C-Down            Resize pane downward by 1 cell
+Prefix C-Left            Resize pane leftward by 1 cell
+Prefix C-Right           Resize pane rightward by 1 cell
+Prefix M-Up              Resize pane upward by 5 cells
+Prefix M-Down            Resize pane downward by 5 cells
+Prefix M-Left            Resize pane leftward by 5 cells
+Prefix M-Right           Resize pane rightward by 5 cells
+
+Pane navigation and resizing bindings are repeatable: after the initial prefix,
+repeat the arrow combination within tmux's repeat-time without another prefix.
+
+PREFIX SHORTCUTS: LAYOUTS
+------------------------
+Prefix Space             Cycle to the next pane layout
+Prefix E                 Spread panes evenly in the current layout
+Prefix M-1               Even-horizontal layout (side by side)
+Prefix M-2               Even-vertical layout (stacked)
+Prefix M-3               Main-horizontal layout
+Prefix M-4               Main-vertical layout
+Prefix M-5               Tiled layout
+Prefix M-6               Main-horizontal-mirrored layout
+Prefix M-7               Main-vertical-mirrored layout
+
+PREFIX SHORTCUTS: COPY, BUFFERS, AND SCROLLBACK
+---------------------------------------------
+Prefix [                 Enter copy mode
+Prefix PageUp            Enter copy mode and scroll one page up
+Prefix ]                 Paste the most recent buffer
+Prefix #                 List paste buffers
+Prefix =                 Open buffer chooser
+Prefix -                 Delete the most recent buffer
+
+PREFIX SHORTCUTS: HELP, COMMANDS, AND DISPLAY
+------------------------------------------
+Prefix ?                 List shortcuts with descriptions
+Prefix /                 Prompt for a key and describe its binding
+Prefix :                 Open the tmux command prompt
+Prefix C                 Open interactive customization
+Prefix i                 Display information about the current pane
+Prefix t                 Show a clock; press q to leave clock mode
+Prefix ~                 Show tmux message history
+Prefix r                 Redraw/refresh the client
+Prefix Delete            Clear the terminal's scrollback
+Prefix C-b               Send Ctrl+b through to the program in the pane
+Prefix S-Up              Move the visible window area up by 10 cells
+Prefix S-Down            Move the visible window area down by 10 cells
+Prefix S-Left            Move the visible window area left by 10 cells
+Prefix S-Right           Move the visible window area right by 10 cells
+
+Shift-arrow viewport movement is useful when the tmux window is larger than
+the client's terminal. Delete and Shift-arrow bindings are repeatable.
+
+COPY MODE: EMACS KEYS (mode-keys emacs)
+-------------------------------------
+Enter with Prefix [. The following keys are used directly, without Prefix.
+
+Movement:
+  Up / C-p               Move cursor up
+  Down / C-n             Move cursor down
+  Left / C-b             Move cursor left
+  Right / C-f            Move cursor right
+  Home / C-a             Start of line
+  End / C-e              End of line
+  M-m                    First nonblank character of line
+  M-b                    Previous word
+  M-f                    End of next word
+  M-{                    Previous paragraph
+  M-}                    Next paragraph
+  C-M-b                  Previous matching bracket
+  C-M-f                  Next matching bracket
+  M-<                    Top of history
+  M->                    Bottom of history
+  M-R                    Top line of visible screen
+  M-r                    Middle line of visible screen
+  M-l                    Center cursor horizontally
+  C-l                    Center cursor vertically
+  g                      Prompt for line number
+
+Scrolling:
+  PageUp / M-v           Page up
+  PageDown / Space / C-v Page down
+  M-Up                   Half page up
+  M-Down                 Half page down
+  C-Up                   Scroll up one line
+  C-Down                 Scroll down one line
+
+Selection and copying:
+  C-Space                Begin selection
+  C-g                    Clear selection
+  R                      Toggle rectangular selection
+  M-w / C-w              Copy selection and exit copy mode
+  C-k                    Copy to end of line and exit copy mode
+
+Searching and jumping:
+  C-r                    Incremental search backward
+  C-s                    Incremental search forward
+  n                      Repeat search
+  N                      Repeat search in reverse direction
+  f, then character      Jump forward to character
+  F, then character      Jump backward to character
+  t, then character      Jump to just before character forward
+  T, then character      Jump to just after character backward
+  ;                      Repeat character jump
+  ,                      Reverse character jump
+  X                      Set mark
+  M-x                    Jump to mark
+  P                      Toggle saved/current cursor position
+
+Other:
+  M-1 through M-9        Start a numeric repeat count
+  r                      Refresh contents from pane
+  q / Escape / C-c       Exit copy mode
+
+COPY MODE: VI KEYS (mode-keys vi)
+--------------------------------
+Enable with this tmux command: setw -g mode-keys vi
+Or run from a shell: tmux setw -g mode-keys vi
+Enter with Prefix [. The following keys are used directly, without Prefix.
+
+Movement:
+  h / Left / BSpace / C-h Move cursor left
+  j / Down                Move cursor down
+  k / Up                  Move cursor up
+  l / Right               Move cursor right
+  0 / Home                Start of line
+  ^                       First nonblank character of line
+  $ / End                 End of line
+  w                       Next word
+  W                       Next space-separated word
+  b                       Previous word
+  B                       Previous space-separated word
+  e                       End of next word
+  E                       End of next space-separated word
+  {                       Previous paragraph
+  }                       Next paragraph
+  %                       Next matching bracket
+  g                       Top of history
+  G                       Bottom of history
+  H                       Top line of visible screen
+  M                       Middle line of visible screen
+  L                       Bottom line of visible screen
+  :                       Prompt for line number
+
+Scrolling:
+  PageUp / C-b            Page up
+  PageDown / C-f          Page down
+  C-u                     Half page up
+  C-d                     Half page down
+  K / C-y / C-Up         Scroll up one line
+  J / C-e / C-Down       Scroll down one line
+  z                       Scroll to center the cursor line
+
+Selection and copying:
+  Space                   Begin selection
+  V                       Select line
+  v / C-v                 Toggle rectangular selection
+  o                       Move to the other end of selection
+  Escape                  Clear selection (does not exit copy mode)
+  Enter / C-j             Copy selection and exit copy mode
+  D                       Copy to end of line and exit copy mode
+  A                       Append selection to buffer and exit copy mode
+
+Searching and jumping:
+  /                       Search forward
+  ?                       Search backward
+  *                       Search forward for word under cursor
+  #                       Search backward for word under cursor
+  n                       Repeat search
+  N                       Repeat search in reverse direction
+  f, then character       Jump forward to character
+  F, then character       Jump backward to character
+  t, then character       Jump to just before character forward
+  T, then character       Jump to just after character backward
+  ;                       Repeat character jump
+  ,                       Reverse character jump
+  X                       Set mark
+  M-x                     Jump to mark
+  P                       Toggle saved/current cursor position
+
+Other:
+  1 through 9             Start a numeric repeat count
+  r                       Refresh contents from pane
+  q / C-c                 Exit copy mode
+
+Copy actions above use tmux's copy-pipe commands, which also run copy-command
+when configured. Copying to a tmux buffer is not necessarily copying to your
+desktop clipboard. Paste a tmux buffer with Prefix ].
+
+MOUSE BINDINGS (WHEN MOUSE SUPPORT IS ENABLED)
+--------------------------------------------
+Enable with: tmux set -g mouse on
+These actions do not need Prefix.
+
+Left-click pane          Select pane; application may receive the click
+Left-click status        Select the clicked window/session target
+Drag pane border         Resize panes
+Drag in pane             Select text in copy mode, or pass to application
+Release selection        Copy selection and exit copy mode
+Double-click in pane     Select and copy word, unless application handles it
+Triple-click in pane     Select and copy line, unless application handles it
+Middle-click in pane     Paste buffer, or pass click to application/mode
+Right-click pane         Pane menu, or pass click to application/mode
+Right-click status       Window menu
+Right-click left status  Session menu
+Alt+right-click          Force the corresponding pane/window/session menu
+Wheel up in pane         Enter scrollback, or pass wheel to application/mode
+Wheel up in copy mode    Scroll up 5 lines
+Wheel down in copy mode  Scroll down 5 lines
+Wheel up on status       Previous window
+Wheel down on status     Next window
+Click scrollbar above    Page up in copy mode
+Click scrollbar below    Page down in copy mode
+Drag scrollbar slider    Scroll using slider
+
+PROMPTS AND CHOOSERS
+-------------------
+Prompt and chooser keys are context-sensitive and can depend on status-keys.
+Common controls: Enter accepts, Escape cancels, and arrow keys navigate.
+In tree/buffer choosers, ? shows that mode's own complete key help.
+Menu items show their own shortcut letters; use them without Prefix while
+the menu is open. Clock mode exits with q; in vi mode Escape also exits.
+
+CHECK YOUR ACTUAL CONFIGURATION AND ALL ACTIVE BINDINGS
+------------------------------------------------------
+Run these in a shell:
+
+  tmux -V                          Installed tmux version
+  tmux show-options -g prefix       Global primary prefix
+  tmux show-options -g prefix2      Global secondary prefix
+  tmux show-options -w mode-keys    Current window's copy-mode key style
+  tmux show-options -g status-keys  Global command-prompt key style
+  tmux list-keys                   All configured key tables/bindings
+  tmux list-keys -N                Bindings with descriptive notes
+  tmux list-keys -T prefix         All prefix bindings
+  tmux list-keys -T root           Bindings that need no prefix
+  tmux list-keys -T copy-mode      Emacs copy-mode bindings
+  tmux list-keys -T copy-mode-vi   Vi copy-mode bindings
+  man tmux                         Full manual, including mode-specific keys
+
+Inside tmux, Prefix : opens the command prompt; enter the command without
+the leading "tmux", for example: list-keys
+Session/window-local overrides may differ from the global options above.
+Custom configuration or plugins can add, remove, or change any binding.
+
+USEFUL SHELL COMMANDS (NOT KEYBOARD SHORTCUTS)
+-------------------------------------------
+  tmux                             Start a new session
+  tmux new -s NAME                 Start a named session
+  tmux ls                          List sessions
+  tmux attach -t NAME              Attach to an existing session
+  tmux source-file ~/.tmux.conf    Reload configuration

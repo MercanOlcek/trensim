@@ -1,17 +1,19 @@
 import random
 import readchar
-from blessed import Terminal
 
 
 class Tren:
-    def __init__(self, duraklar, hat=None, vagon=None, tren=None, yolcu=None):
+    def __init__(self, duraklar, hatlar=None, tren1=None, tren2=None,
+                 tren3=None, tren4=None):
         self.duraklar = duraklar
-        self.hat = hat
-        self.tren = tren
-        self.yolcu = yolcu
-        self.index = 0
+        self.hatlar = hatlar
+        self.tren1 = tren1
+        self.tren2 = tren2
+        self.tren3 = tren3
+        self.tren4 = tren4
 
-    def tren_olustur(self, vagon, yolcu, tren):
+
+    def tren_olustur(self):
         tren1 = {
             "vagonlar": {
                 "vagon1": random.randint(1, 50),
@@ -44,13 +46,8 @@ class Tren:
                 "vagon4": random.randint(1, 32),
             }
         }
+        self.tren1, self.tren2, self.tren3, self.tren4 = tren1, tren2, tren3, tren4
         return tren1, tren2, tren3, tren4
-
-    def sonraki_durak(self):
-        durak = self.duraklar[self.index]
-        if self.index < len(self.duraklar) - 1:
-            self.index += 1
-        return durak
 
 
 #class blessed:
@@ -66,11 +63,11 @@ class Tren:
                   #  + term.yellow("-" * uzunluk)
              #   )
 
-          #  print(term.move_xy(2, 2 + adet * 2))
+          # rint(term.move_xy(2, 2 + adet * 2))
            # term.inkey()
 
 
-if __name__ == "__main__":
+def main():
     hatlar = {
         "M2": [
             "Yenikapi",
@@ -105,13 +102,22 @@ if __name__ == "__main__":
             "Bostanci",
         ],
     }
+    tren_nerde = 0
 
-    trenler = [Tren(duraklar, hat=hat) for hat, duraklar in hatlar.items()]
+    while tren_nerde < len(hatlar["M2"]):
+        char=readchar.readchar()
+        if char == " ":
+            print(
+                f"Tren1  M2 ->{hatlar ['M2'][tren_nerde]}\n"
+                f"Tren2  M4 ->{hatlar ['M4'][tren_nerde]}\n"
+                f"Tren3  M5 ->{hatlar ['M5'][tren_nerde]}\n"
+                f"Tren4  M8 ->{hatlar ['M8'][tren_nerde]}\n"
+        )
+        tren_nerde +=1
 
-    while True:
-        key = readchar.readchar()
-        if key == " ":
-            for t in trenler:
-                print(f"{t.hat} -> Siradaki durak: {t.sonraki_durak()}")
-        elif key.lower() == "q":
-            break
+
+if __name__ == "__main__":
+    main()
+
+
+#Mercan ölçek tarafından 2026 da yazılmıştır vibe kod kullanılmamıştır.
